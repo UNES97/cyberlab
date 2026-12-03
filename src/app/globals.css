@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/*
+ * CYBERLAB light theme (zinc neutrals, violet accent).
+ * Token names are semantic: ink-* are surfaces (ink-950 = page), fg-* are text,
+ * line-* are hairlines, tint is the overlay colour for hover/wash states.
+ */
+@theme {
+  --color-ink-950: #f7f7f8;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #fafafa;
+  --color-ink-800: #f1f1f3;
+  --color-ink-700: #e7e7ea;
+  --color-ink-600: #ffffff;
+  --color-tint: #18181b;
+  --color-line: rgb(24 24 27 / 0.08);
+  --color-line-strong: rgb(24 24 27 / 0.14);
+  --color-fg: #18181b;
+  --color-fg-muted: #52525b;
+  --color-fg-subtle: #8b8b94;
+  --color-signal: #7c3aed;
+  --color-signal-soft: #ede9fe;
+  --color-sealed: #8b5cf6;
+  --color-threat: #e11d48;
+  --color-warn: #d97706;
+  --color-safe: #059669;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-logo: var(--font-logo-face), var(--font-jakarta), ui-sans-serif, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(24 24 27 / 0.04), 0 4px 16px -4px rgb(24 24 27 / 0.08);
+  --shadow-float: 0 2px 6px rgb(24 24 27 / 0.06), 0 18px 40px -12px rgb(24 24 27 / 0.18);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-ink-950);
+  }
+  body {
+    @apply bg-ink-950 font-sans text-fg antialiased;
+    font-feature-settings: "ss01", "cv11";
+    letter-spacing: -0.005em;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.022em;
+  }
+  ::selection {
+    background: rgb(124 58 237 / 0.18);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(24 24 27 / 0.18) transparent;
+  }
+}
+
+.cl-card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+}
+
+/* Floating overlays on top of the 3D canvas */
+.cl-panel {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 1px 2px rgb(24 24 27 / 0.05);
+}
+
+/* 3D overlay labels */
+.cl-node-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  font: 600 12px/1.2 var(--font-sans);
+  color: #18181b;
+  background: #fff;
+  border: 1px solid rgb(24 24 27 / 0.1);
+  user-select: none;
+}
+.cl-node-label.is-selected {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 2px rgb(124 58 237 / 0.18);
+}
+.cl-node-label.is-dim {
+  opacity: 0.5;
+}
+.cl-node-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.cl-node-note {
+  margin-left: 2px;
+  padding-left: 7px;
+  border-left: 1px solid rgb(24 24 27 / 0.12);
+  font: 500 11px/1 var(--font-mono);
+  color: #52525b;
+}
+.cl-zone-label {
+  white-space: nowrap;
+  font: 700 10px/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  user-select: none;
+}
+.cl-callout {
+  white-space: nowrap;
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 6px 11px;
+  border-radius: 10px;
+  font: 600 12px/1.3 var(--font-mono);
+  color: color-mix(in srgb, var(--c) 82%, #000);
+  background: color-mix(in srgb, var(--c) 9%, #fff);
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  animation: callout-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes callout-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+
+/* Range input */
+.cl-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-signal) var(--pct), rgb(24 24 27 / 0.1) var(--pct));
+  cursor: pointer;
+}
+.cl-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-signal);
+}
+.cl-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
