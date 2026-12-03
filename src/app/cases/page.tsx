@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { Icon, Pill } from "@/components/ui";
+import { Icon } from "@/components/ui";
 import { CASES } from "@/lib/cases";
-import { LIBRARY } from "@/lib/sim/library";
+import { LIBRARY, labHue } from "@/lib/sim/library";
 
 export const metadata: Metadata = { title: "Real attacks" };
 
@@ -22,15 +22,16 @@ export default function CasesPage() {
             const lab = LIBRARY.find((l) => l.id === c.scenarioId);
             return (
               <li key={c.id}>
-                <Link href={`/cases/${c.id}`} className="cl-card group flex h-full flex-col rounded-2xl p-5 transition hover:ring-line-strong">
+                <Link href={`/cases/${c.id}`} style={{ "--hue": labHue(c.scenarioId) } as React.CSSProperties} className="cl-lab-card group flex h-full flex-col rounded-2xl bg-white p-5 ring-1 ring-inset ring-line transition duration-200 hover:-translate-y-0.5">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-semibold text-fg-subtle">{c.year}</span>
                     <span className="text-xs text-fg-subtle">·</span>
                     <span className="truncate text-xs font-medium text-fg-muted">{c.org}</span>
                     {lab && (
-                      <Pill tone="neutral" className="ml-auto shrink-0">
+                      <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold" style={{ color: `color-mix(in srgb, ${labHue(c.scenarioId)} 80%, #000)`, background: `color-mix(in srgb, ${labHue(c.scenarioId)} 12%, #fff)` }}>
+                        <span className="size-1.5 rounded-full" style={{ background: labHue(c.scenarioId) }} />
                         {lab.title}
-                      </Pill>
+                      </span>
                     )}
                   </div>
                   <h2 className="mt-3 text-[17px] font-semibold leading-snug text-fg">{c.title}</h2>

@@ -9,6 +9,7 @@ import { getScenario } from "@/scenarios/registry";
 import { emptyScenario, useHydrated, useProgress } from "@/lib/store/progress";
 import Scene from "@/components/three/Scene";
 import { STATE_COLOR } from "@/components/three/palette";
+import { labHue } from "@/lib/sim/library";
 import { Button, Dot, Icon, Pill, Segmented, cn, toneBg, toneText, type IconName } from "@/components/ui";
 import { ControlField } from "./ControlField";
 import { DefendPanel } from "./DefendPanel";
@@ -220,7 +221,7 @@ export function Lab({ id, initialMode }: { id: string; initialMode?: LabMode }) 
           <Link href="/library" aria-label="Back to library" className="grid size-9 place-items-center rounded-xl text-fg-muted ring-1 ring-inset ring-line-strong hover:bg-white hover:text-fg">
             <Icon name="back" />
           </Link>
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-ink-800 text-sm font-semibold text-fg">{mod.meta.code}</span>
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg text-sm font-bold text-white" style={{ background: labHue(mod.meta.id) }}>{mod.meta.code}</span>
           <div className="min-w-0">
             <h1 className="truncate text-lg font-bold leading-tight text-fg">{mod.meta.title}</h1>
             <div className="text-xs text-fg-muted">

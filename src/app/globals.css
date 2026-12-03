@@ -6,10 +6,10 @@
  * line-* are hairlines, tint is the overlay colour for hover/wash states.
  */
 @theme {
-  --color-ink-950: #f7f7f8;
+  --color-ink-950: #f5f4f8;
   --color-ink-900: #ffffff;
   --color-ink-850: #fafafa;
-  --color-ink-800: #f1f1f3;
+  --color-ink-800: #efeef3;
   --color-ink-700: #e7e7ea;
   --color-ink-600: #ffffff;
   --color-tint: #18181b;
@@ -168,4 +168,11 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Library cards: a hue-tinted ring + soft shadow on hover */
+.cl-lab-card:hover {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--hue) 45%, transparent),
+    0 12px 28px -14px color-mix(in srgb, var(--hue) 45%, transparent);
 }

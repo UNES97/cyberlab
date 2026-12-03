@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Icon, cn } from "@/components/ui";
 import { Wordmark } from "./Logo";
+import { CommandPalette, useCommandPalette } from "./CommandPalette";
 
 export const NAV = [
   { href: "/library", label: "Attack Library" },
@@ -23,6 +24,7 @@ function isActive(path: string, href: string) {
 export function SiteHeader() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [palette, setPalette] = useCommandPalette();
   useEffect(() => setOpen(false), [path]);
 
   return (
@@ -31,29 +33,35 @@ export function SiteHeader() {
         <Link href="/library" aria-label="CYBERLAB — Attack Library" className="shrink-0">
           <Wordmark />
         </Link>
-        <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex">
-          {NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              aria-current={isActive(path, n.href) ? "page" : undefined}
-              className={cn(
-                "relative rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors",
-                isActive(path, n.href) ? "text-fg" : "text-fg-muted hover:text-fg",
-              )}
-            >
-              {n.label}
-              {isActive(path, n.href) && <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-[13px] h-px bg-signal" />}
-            </Link>
-          ))}
+        <nav aria-label="Main" className="hidden items-center gap-0.5 rounded-xl bg-ink-800 p-1 lg:flex">
+          {NAV.map((n) => {
+            const on = isActive(path, n.href);
+            return (
+              <Link
+                key={n.href}
+                href={n.href}
+                aria-current={on ? "page" : undefined}
+                className={cn("relative rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition-colors", on ? "text-white" : "text-fg-muted hover:text-fg")}
+              >
+                {on && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-lg bg-fg" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+                <span className="relative">{n.label}</span>
+              </Link>
+            );
+          })}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 text-xs font-medium text-fg-subtle md:flex">
-            <Icon name="lock" className="size-3.5" /> Free · no sign-up · fully simulated
-          </span>
+          <button
+            type="button"
+            onClick={() => setPalette(true)}
+            className="hidden h-9 w-56 items-center gap-2 rounded-xl bg-white px-3 text-[13px] text-fg-subtle ring-1 ring-inset ring-line-strong transition hover:text-fg-muted md:flex"
+          >
+            <Icon name="focus" className="size-3.5" />
+            Jump to…
+            <kbd className="ml-auto rounded-md bg-ink-800 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-fg-muted">⌘K</kbd>
+          </button>
           <Link
             href="/library"
-            className="hidden h-9 items-center gap-1.5 rounded-lg bg-signal px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#6d28d9] sm:flex"
+            className="hidden h-9 items-center gap-1.5 rounded-xl bg-signal px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#6d28d9] xl:flex"
           >
             Start a lab <Icon name="arrow" className="size-3.5" />
           </Link>
@@ -91,6 +99,7 @@ export function SiteHeader() {
           </motion.nav>
         )}
       </AnimatePresence>
+      <CommandPalette open={palette} onClose={() => setPalette(false)} />
     </header>
   );
 }

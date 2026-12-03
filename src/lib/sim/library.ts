@@ -33,3 +33,18 @@ export const LIBRARY: LibraryEntry[] = [
 ];
 
 export const levelOrder: Level[] = ["Beginner", "Intermediate", "Advanced", "Expert"];
+
+/** Signature colour for each lab — used for its tile, accents and chips (never inside the 3D scene). */
+export const LAB_HUE: Record<string, string> = {
+  "sql-injection": "#f97316",
+  xss: "#ec4899",
+  ddos: "#ef4444",
+  mitm: "#0ea5e9",
+  credentials: "#8b5cf6",
+  phishing: "#f59e0b",
+  csrf: "#14b8a6",
+  api: "#6366f1",
+  dns: "#06b6d4",
+  ransomware: "#e11d48",
+};
+export const labHue = (id: string) => LAB_HUE[id] ?? "#7c3aed";
