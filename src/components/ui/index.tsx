@@ -35,8 +35,8 @@ type Size = "sm" | "md" | "lg";
 
 const variantCls: Record<Variant, string> = {
   primary:
-    "bg-signal text-white hover:bg-[#6d28d9]",
-  secondary: "bg-white text-fg ring-1 ring-inset ring-line-strong hover:bg-ink-850",
+    "bg-signal text-on-signal hover:bg-[#d6ff5c]",
+  secondary: "bg-ink-850 text-fg ring-1 ring-inset ring-line-strong hover:bg-ink-700",
   ghost: "text-fg-muted hover:text-fg hover:bg-tint/[0.05]",
   danger: "bg-threat/15 text-threat ring-1 ring-inset ring-threat/30 hover:bg-threat/25",
 };
@@ -102,7 +102,7 @@ export function Dot({ tone = "info", pulse, className }: { tone?: Tone; pulse?: 
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("text-[11px] font-bold uppercase tracking-[0.14em] text-fg-subtle", className)}>
+    <div className={cn("tabular-nums text-[11px] font-semibold uppercase tracking-[0.16em] text-signal", className)}>
       {children}
     </div>
   );
@@ -140,7 +140,7 @@ export function Toggle({
       >
         <span
           className={cn(
-            "inline-block size-3.5 rounded-full bg-white shadow transition-transform",
+            "inline-block size-3.5 rounded-full bg-ink-900 transition-transform",
             checked ? "translate-x-[18px]" : "translate-x-[3px]",
           )}
         />
@@ -185,7 +185,7 @@ export function Segmented<T extends string>({
             className={cn(
               "relative flex-1 whitespace-nowrap rounded-lg font-medium transition-colors",
               size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-[13px]",
-              active ? "bg-white text-fg ring-1 ring-inset ring-line-strong" : "text-fg-muted hover:text-fg",
+              active ? "bg-ink-900 text-fg ring-1 ring-inset ring-line-strong" : "text-fg-muted hover:text-fg",
             )}
           >
             {o.label}
@@ -222,7 +222,7 @@ export function Slider({
     <label className="block px-3 py-2.5">
       <span className="flex items-baseline justify-between gap-3">
         <span className="text-[13px] font-medium text-fg">{label}</span>
-        <span className="font-mono text-xs tabular-nums text-signal">{display}</span>
+        <span className="tabular-nums text-xs tabular-nums text-signal">{display}</span>
       </span>
       {description && <span className="mt-0.5 block text-xs leading-relaxed text-fg-muted">{description}</span>}
       <input
@@ -246,7 +246,7 @@ export function Meter({ value, tone = "info", label, display }: { value: number;
     <div>
       <div className="flex items-baseline justify-between text-xs">
         <span className="text-fg-muted">{label}</span>
-        <span className={cn("font-mono tabular-nums", toneText[tone])}>{display}</span>
+        <span className={cn("tabular-nums tabular-nums", toneText[tone])}>{display}</span>
       </div>
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-tint/[0.08]" role="meter" aria-label={label} aria-valuenow={Math.round(value * 100)} aria-valuemin={0} aria-valuemax={100}>
         <div className={cn("h-full rounded-full transition-[width] duration-500", toneBg[tone])} style={{ width: `${Math.min(100, Math.max(0, value * 100))}%` }} />

@@ -32,7 +32,7 @@ export function MitmInspector({ run, stepIndex }: InspectorProps<MitmData>) {
           <Eyebrow>Victim&apos;s browser</Eyebrow>
           <Pill tone={browserLock ? "safe" : d.channel === "aborted" ? "neutral" : "danger"}>{d.channel === "aborted" ? "blocked" : browserLock ? "secure" : "not secure"}</Pill>
         </div>
-        <div className="rounded-lg bg-white shadow-sm ring-1 ring-inset ring-line">
+        <div className="rounded-lg bg-ink-900 ring-1 ring-inset ring-line">
           <div className="flex items-center gap-2 border-b border-line px-3 py-2 font-mono text-[12px]">
             <Icon name={browserLock ? "lock" : "unlock"} className={cn("size-3.5", browserLock ? "text-safe" : "text-threat")} />
             <span className={browserLock ? "text-fg" : "text-fg-muted"}>

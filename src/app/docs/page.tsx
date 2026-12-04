@@ -36,7 +36,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 }
 
 function Kbd({ children }: { children: ReactNode }) {
-  return <kbd className="rounded-md border border-line-strong bg-white px-1.5 py-0.5 font-mono text-[12px] text-fg">{children}</kbd>;
+  return <kbd className="rounded-md border border-line-strong bg-ink-900 px-1.5 py-0.5 tabular-nums text-[12px] text-fg">{children}</kbd>;
 }
 
 function describe(c: ControlDef) {
@@ -80,7 +80,7 @@ export default function DocsPage() {
 
           <Section id="lab-flow" title="How a lab works">
             <p>Every lab has the same structure, shown as numbered steps at the top of the page. You can jump to any step at any time.</p>
-            <ul className="divide-y divide-line rounded-xl border border-line bg-white">
+            <ul className="divide-y divide-line rounded-xl border border-line bg-ink-900">
               {MODES.map((m) => (
                 <li key={m.name} className="flex gap-4 px-4 py-3.5">
                   <Icon name={m.icon} className="mt-0.5 size-5 text-fg" />
@@ -95,7 +95,7 @@ export default function DocsPage() {
           </Section>
 
           <Section id="3d-view" title="Using the 3D view">
-            <div className="overflow-hidden rounded-xl border border-line bg-white">
+            <div className="overflow-hidden rounded-xl border border-line bg-ink-900">
               <table className="w-full text-sm">
                 <tbody className="divide-y divide-line">
                   {[
@@ -121,7 +121,7 @@ export default function DocsPage() {
 
           <Section id="reading-the-scene" title="Reading the scene">
             <p>Moving dots are network traffic. Their colour tells you what kind of traffic it is:</p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 rounded-xl border border-line bg-white px-4 py-3 text-sm">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 rounded-xl border border-line bg-ink-900 px-4 py-3 text-sm">
               {[
                 ["normal", "Normal"],
                 ["encrypted", "Encrypted (TLS)"],
@@ -139,7 +139,7 @@ export default function DocsPage() {
             <p>Each component sits on a tile whose coloured rim shows its state. Attacked components also get a red <strong className="font-semibold text-fg">!</strong> badge, protected ones a green check. A translucent, greyed-out component is a defense that is not deployed.</p>
             <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
               {STATES.map((s) => (
-                <div key={s} className="flex items-center gap-3 bg-white px-4 py-2.5 text-sm">
+                <div key={s} className="flex items-center gap-3 bg-ink-900 px-4 py-2.5 text-sm">
                   <span className="size-3 rounded-full" style={{ background: STATE_COLOR[s] }} />
                   <span className="text-fg">{STATE_LABEL[s]}</span>
                 </div>
@@ -172,7 +172,7 @@ export default function DocsPage() {
                 const attack = m.controls.filter((c) => c.group === "attack");
                 const defense = m.controls.filter((c) => c.group === "defense");
                 return (
-                  <details key={m.meta.id} id={`lab-${m.meta.id}`} className="group scroll-mt-20 rounded-xl border border-line bg-white">
+                  <details key={m.meta.id} id={`lab-${m.meta.id}`} className="group scroll-mt-20 rounded-xl border border-line bg-ink-900">
                     <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5">
                       <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink-800 text-xs font-semibold text-fg">{m.meta.code}</span>
                       <span className="min-w-0 flex-1">

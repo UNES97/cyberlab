@@ -59,7 +59,7 @@ export default function PathsPage() {
                   {entries.map((e, i) => {
                     const content = (
                       <div className="flex items-center gap-3 py-2.5">
-                        <span className={cn("grid size-7 shrink-0 place-items-center rounded-full font-mono text-[11px] ring-1 ring-inset", e.available ? "bg-signal/10 text-signal ring-signal/25" : "bg-tint/[0.03] text-fg-subtle ring-line")}>
+                        <span className={cn("grid size-7 shrink-0 place-items-center rounded-full tabular-nums text-[11px] ring-1 ring-inset", e.available ? "bg-signal/10 text-signal ring-signal/25" : "bg-tint/[0.03] text-fg-subtle ring-line")}>
                           {i + 1}
                         </span>
                         <span className={cn("flex-1 text-sm", e.available ? "text-fg" : "text-fg-subtle")}>{e.title}</span>
@@ -91,7 +91,7 @@ export default function PathsPage() {
                   const labs = o.labs.map((id) => LIBRARY.find((l) => l.id === id)!);
                   return (
                     <tr key={o.code} className="border-t border-line first:border-t-0">
-                      <td className="w-16 px-4 py-3 font-mono text-xs text-signal">{o.code}</td>
+                      <td className="w-16 px-4 py-3 tabular-nums text-xs text-signal">{o.code}</td>
                       <td className="px-4 py-3 text-fg">{o.name}</td>
                       <td className="px-4 py-3">
                         <div className="flex flex-wrap justify-end gap-1.5">

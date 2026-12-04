@@ -28,7 +28,7 @@ export function SiteHeader() {
   useEffect(() => setOpen(false), [path]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white">
+    <header className="sticky top-0 z-50 border-b border-line bg-ink-900">
       <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-6 px-4 sm:px-6">
         <Link href="/library" aria-label="CYBERLAB — Attack Library" className="shrink-0">
           <Wordmark />
@@ -41,7 +41,7 @@ export function SiteHeader() {
                 key={n.href}
                 href={n.href}
                 aria-current={on ? "page" : undefined}
-                className={cn("relative rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition-colors", on ? "text-white" : "text-fg-muted hover:text-fg")}
+                className={cn("relative rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition-colors", on ? "text-ink-950" : "text-fg-muted hover:text-fg")}
               >
                 {on && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-lg bg-fg" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
                 <span className="relative">{n.label}</span>
@@ -53,15 +53,15 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setPalette(true)}
-            className="hidden h-9 w-56 items-center gap-2 rounded-xl bg-white px-3 text-[13px] text-fg-subtle ring-1 ring-inset ring-line-strong transition hover:text-fg-muted md:flex"
+            className="hidden h-9 w-56 items-center gap-2 rounded-xl bg-ink-900 px-3 text-[13px] text-fg-subtle ring-1 ring-inset ring-line-strong transition hover:text-fg-muted md:flex"
           >
             <Icon name="focus" className="size-3.5" />
             Jump to…
-            <kbd className="ml-auto rounded-md bg-ink-800 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-fg-muted">⌘K</kbd>
+            <kbd className="ml-auto rounded-md bg-ink-800 px-1.5 py-0.5 tabular-nums text-[10px] font-semibold text-fg-muted">⌘K</kbd>
           </button>
           <Link
             href="/library"
-            className="hidden h-9 items-center gap-1.5 rounded-xl bg-signal px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#6d28d9] xl:flex"
+            className="hidden h-9 items-center gap-1.5 rounded-xl bg-signal px-4 text-[13px] font-semibold text-on-signal transition-colors hover:bg-[#d6ff5c] xl:flex"
           >
             Start a lab <Icon name="arrow" className="size-3.5" />
           </Link>

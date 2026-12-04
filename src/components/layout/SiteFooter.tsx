@@ -14,7 +14,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-fg-subtle">Explore</div>
+          <div className="tabular-nums text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-subtle">Explore</div>
           <ul className="mt-3 space-y-2 text-sm text-fg-muted">
             <li><Link className="hover:text-fg" href="/library">Attack Library</Link></li>
             <li><Link className="hover:text-fg" href="/cases">Real Attacks</Link></li>
@@ -23,7 +23,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-fg-subtle">Labs</div>
+          <div className="tabular-nums text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-subtle">Labs</div>
           <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-fg-muted">
             {labs.map((l) => (
               <li key={l.id}>

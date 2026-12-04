@@ -39,7 +39,7 @@ function SectionTitle({ n, title, aside }: { n?: number; title: string; aside?: 
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5">
-        {n !== undefined && <span className="grid size-6 place-items-center rounded-full bg-signal text-[11px] font-bold text-white">{n}</span>}
+        {n !== undefined && <span className="grid size-6 place-items-center rounded-full bg-signal text-[11px] font-bold text-on-signal">{n}</span>}
         <h2 className="text-[15px] font-bold text-fg">{title}</h2>
       </div>
       {aside}
@@ -218,10 +218,10 @@ export function Lab({ id, initialMode }: { id: string; initialMode?: LabMode }) 
       {/* ---------- Header: title + learning path ---------- */}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 pb-1 pt-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
-          <Link href="/library" aria-label="Back to library" className="grid size-9 place-items-center rounded-xl text-fg-muted ring-1 ring-inset ring-line-strong hover:bg-white hover:text-fg">
+          <Link href="/library" aria-label="Back to library" className="grid size-9 place-items-center rounded-xl text-fg-muted ring-1 ring-inset ring-line-strong hover:bg-ink-800 hover:text-fg">
             <Icon name="back" />
           </Link>
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg text-sm font-bold text-white" style={{ background: labHue(mod.meta.id) }}>{mod.meta.code}</span>
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg text-sm font-bold" style={{ color: labHue(mod.meta.id), background: `color-mix(in srgb, ${labHue(mod.meta.id)} 18%, transparent)`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${labHue(mod.meta.id)} 45%, transparent)` }}>{mod.meta.code}</span>
           <div className="min-w-0">
             <h1 className="truncate text-lg font-bold leading-tight text-fg">{mod.meta.title}</h1>
             <div className="text-xs text-fg-muted">
@@ -244,10 +244,10 @@ export function Lab({ id, initialMode }: { id: string; initialMode?: LabMode }) 
                   title={p.hint}
                   className={cn(
                     "flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold transition",
-                    active ? "bg-white text-fg ring-1 ring-inset ring-line-strong" : "text-fg-muted hover:text-fg",
+                    active ? "bg-ink-900 text-fg ring-1 ring-inset ring-line-strong" : "text-fg-muted hover:text-fg",
                   )}
                 >
-                  <span className={cn("grid size-6 place-items-center rounded-full text-[11px] font-bold", done ? "bg-safe text-white" : active ? "bg-signal text-white" : "bg-ink-700 text-fg-muted")}>
+                  <span className={cn("grid size-6 place-items-center rounded-full text-[11px] font-bold", done ? "bg-safe text-white" : active ? "bg-signal text-on-signal" : "bg-ink-700 text-fg-muted")}>
                     {done ? <Icon name="check" className="size-3.5" /> : i + 1}
                   </span>
                   {p.label}
@@ -262,7 +262,7 @@ export function Lab({ id, initialMode }: { id: string; initialMode?: LabMode }) 
             aria-pressed={mode === "compare"}
             className={cn(
               "flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition",
-              mode === "compare" ? "bg-fg text-white" : "text-fg-muted ring-1 ring-inset ring-line-strong hover:bg-white hover:text-fg",
+              mode === "compare" ? "bg-fg text-ink-950" : "text-fg-muted ring-1 ring-inset ring-line-strong hover:bg-ink-800 hover:text-fg",
             )}
           >
             <Icon name="split" className="size-4" /> Side by side
@@ -326,7 +326,7 @@ export function Lab({ id, initialMode }: { id: string; initialMode?: LabMode }) 
             </AnimatePresence>
 
             {/* Toolbar */}
-            <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 rounded-full border border-line bg-white p-1">
+            <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 rounded-full border border-line bg-ink-900 p-1">
               <div className="relative">
                 <button type="button" onClick={() => setListOpen((v) => !v)} aria-expanded={listOpen} aria-label="List components" className="flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-fg-muted hover:bg-tint/[0.05] hover:text-fg">
                   <Icon name="layers" className="size-3.5" /> <span className="hidden sm:inline">Components</span>
@@ -362,7 +362,7 @@ export function Lab({ id, initialMode }: { id: string; initialMode?: LabMode }) 
           </div>
 
           {/* ---------- Story bar ---------- */}
-          <div className="border-t border-line bg-white px-5 py-4" aria-live="polite">
+          <div className="border-t border-line bg-ink-900 px-5 py-4" aria-live="polite">
             {mode === "compare" ? (
               <div className="grid gap-4 md:grid-cols-2">
                 {[cmpLeft, cmpRight].map((r, i) => {
@@ -470,7 +470,7 @@ export function Lab({ id, initialMode }: { id: string; initialMode?: LabMode }) 
                           }}
                           className={cn(
                             "rounded-2xl px-3 py-2.5 text-left ring-1 ring-inset transition",
-                            active ? "bg-threat/[0.05] ring-threat/40" : "bg-white ring-line hover:ring-line-strong",
+                            active ? "bg-threat/[0.05] ring-threat/40" : "bg-ink-900 ring-line hover:ring-line-strong",
                           )}
                         >
                           <span className={cn("block text-[13px] font-bold", active ? "text-threat" : "text-fg")}>{p.label}</span>
@@ -587,7 +587,7 @@ export function Lab({ id, initialMode }: { id: string; initialMode?: LabMode }) 
                             setCmpAttack({ ...p.values });
                             restart(!reduced);
                           }}
-                          className={cn("rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-inset transition", active ? "bg-threat text-white ring-threat" : "bg-white text-fg-muted ring-line-strong hover:text-fg")}
+                          className={cn("rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-inset transition", active ? "bg-threat text-white ring-threat" : "bg-ink-900 text-fg-muted ring-line-strong hover:text-fg")}
                         >
                           {p.label}
                         </button>
@@ -631,7 +631,7 @@ export function Lab({ id, initialMode }: { id: string; initialMode?: LabMode }) 
                       .map((c) => (
                         <li key={c.key} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-xl bg-ink-850 px-3 py-2.5 text-xs ring-1 ring-inset ring-line">
                           <span className="font-medium text-fg">{c.label}</span>
-                          <span className="font-mono">
+                          <span className="tabular-nums">
                             <span className="text-threat">{valueLabel(c, mod.vulnerable[c.key])}</span>
                             <span className="text-fg-subtle"> → </span>
                             <span className="text-safe">{valueLabel(c, mod.secure[c.key])}</span>
@@ -660,7 +660,7 @@ function Legend() {
     { c: "#10b981", l: "Blocked" },
   ];
   return (
-    <div className="pointer-events-none absolute bottom-3 left-3 z-10 hidden items-center gap-3 rounded-full border border-line bg-white px-3.5 py-2 md:flex" aria-hidden>
+    <div className="pointer-events-none absolute bottom-3 left-3 z-10 hidden items-center gap-3 rounded-full border border-line bg-ink-900 px-3.5 py-2 md:flex" aria-hidden>
       {items.map((i) => (
         <span key={i.l} className="flex items-center gap-1.5 text-[11px] font-medium text-fg-muted">
           <span className="size-2 rounded-full" style={{ background: i.c }} />

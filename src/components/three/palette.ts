@@ -1,7 +1,7 @@
 import type { NodeVisualState, PacketKind, Tone } from "@/lib/sim/types";
 
 /** Scene background — also the colour bursts fade into. */
-export const SCENE_BG = "#e9eef6";
+export const SCENE_BG = "#0c0e0f";
 
 export const PACKET_COLOR: Record<PacketKind, string> = {
   normal: "#0ea5e9",

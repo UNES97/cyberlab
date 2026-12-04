@@ -32,10 +32,11 @@ export function LogoMark({ className = "size-9" }: { className?: string }) {
 
 export function Wordmark() {
   return (
-    <span className="flex items-center">
-      <span className="font-logo text-[22px] font-bold leading-none tracking-[-0.035em] text-fg">
-        cyber<span className="text-signal">lab</span>
+    <span className="flex items-baseline gap-1.5 text-[19px] leading-none" aria-label="cyberlab">
+      <span className="font-bold text-signal" aria-hidden>
+        &gt;_
       </span>
+      <span className="font-bold tracking-[-0.035em] text-fg">cyberlab</span>
     </span>
   );
 }

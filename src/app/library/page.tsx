@@ -20,8 +20,8 @@ export default function LibraryPage() {
         {/* Hero */}
         <header className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-fg-muted ring-1 ring-inset ring-line">
-              <span className="size-1.5 rounded-full bg-safe" /> {LIBRARY.filter((l) => l.available).length} labs · fully simulated · no sign-up
+            <span className="inline-flex items-center gap-2 rounded-md bg-ink-900 px-2.5 py-1 tabular-nums text-[11px] font-medium uppercase tracking-[0.12em] text-fg-muted ring-1 ring-inset ring-line">
+              <span className="size-1.5 rounded-full bg-signal" /> sim online · {LIBRARY.filter((l) => l.available).length} labs · no sign-up
             </span>
             <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-fg sm:text-[52px]">
               Break it. Watch it.
@@ -38,24 +38,26 @@ export default function LibraryPage() {
               { n: CASES.length, l: "real incidents" },
               { n: 4, l: "modes per lab" },
             ].map((s) => (
-              <div key={s.l} className="min-w-[104px] rounded-2xl bg-white px-4 py-3 ring-1 ring-inset ring-line">
-                <div className="text-2xl font-bold tabular-nums text-fg">{s.n}</div>
-                <div className="text-xs text-fg-muted">{s.l}</div>
+              <div key={s.l} className="min-w-[104px] rounded-2xl bg-ink-900 px-4 py-3 ring-1 ring-inset ring-line">
+                <div className="tabular-nums text-2xl font-bold tabular-nums text-fg">{String(s.n).padStart(2, "0")}</div>
+                <div className="tabular-nums text-[10.5px] uppercase tracking-[0.1em] text-fg-subtle">{s.l}</div>
               </div>
             ))}
           </div>
         </header>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
-          <Segmented
-            label="Filter by level"
-            size="sm"
-            value={level}
-            onChange={setLevel}
-            options={[{ value: "all" as const, label: "All levels" }, ...levelOrder.map((l) => ({ value: l, label: l }))]}
-          />
+          <div className="-mx-6 max-w-[100vw] overflow-x-auto px-6 sm:mx-0 sm:px-0">
+            <Segmented
+              label="Filter by level"
+              size="sm"
+              value={level}
+              onChange={setLevel}
+              options={[{ value: "all" as const, label: "All levels" }, ...levelOrder.map((l) => ({ value: l, label: l }))]}
+            />
+          </div>
           <span className="ml-auto hidden items-center gap-1.5 text-xs text-fg-subtle sm:flex">
-            Tip: press <kbd className="rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] text-fg ring-1 ring-inset ring-line-strong">⌘K</kbd> to jump anywhere
+            Tip: press <kbd className="rounded-md bg-ink-900 px-1.5 py-0.5 tabular-nums text-[11px] text-fg ring-1 ring-inset ring-line-strong">⌘K</kbd> to jump anywhere
           </span>
         </div>
 
@@ -67,26 +69,26 @@ export default function LibraryPage() {
                 <Link
                   href={`/lab/${l.id}`}
                   style={{ "--hue": hue } as React.CSSProperties}
-                  className="cl-lab-card group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white p-5 ring-1 ring-inset ring-line transition duration-200 hover:-translate-y-0.5"
+                  className="cl-lab-card group relative flex h-full flex-col overflow-hidden rounded-2xl bg-ink-900 p-5 ring-1 ring-inset ring-line transition duration-200"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="grid size-12 place-items-center rounded-xl text-xl font-bold text-white" style={{ background: hue }}>
+                    <span className="grid size-12 place-items-center rounded-xl tabular-nums text-xl font-bold" style={{ background: `color-mix(in srgb, ${hue} 18%, transparent)`, color: hue, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${hue} 45%, transparent)` }}>
                       {l.code}
                     </span>
                     <span className="flex items-center gap-1" title={l.level} aria-label={`Level: ${l.level}`}>
                       {[1, 2, 3, 4].map((d) => (
-                        <span key={d} className="h-1.5 w-3.5 rounded-full" style={{ background: d <= LEVEL_DOTS[l.level] ? hue : "rgb(24 24 27 / 0.08)" }} />
+                        <span key={d} className="h-1.5 w-3.5 rounded-full" style={{ background: d <= LEVEL_DOTS[l.level] ? hue : "rgb(255 255 255 / 0.1)" }} />
                       ))}
                     </span>
                   </div>
-                  <div className="mt-4 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: `color-mix(in srgb, ${hue} 80%, #000)` }}>
+                  <div className="mt-4 tabular-nums text-[10.5px] font-semibold uppercase tracking-[0.14em]" style={{ color: `color-mix(in srgb, ${hue} 70%, #fff)` }}>
                     {l.category}
                   </div>
                   <h2 className="mt-1 text-[18px] font-bold leading-snug tracking-tight text-fg">{l.title}</h2>
                   <p className="mt-1.5 flex-1 text-[13.5px] leading-relaxed text-fg-muted">{l.blurb}</p>
                   <div className="mt-5 flex items-center justify-between border-t border-line pt-3.5 text-xs">
-                    <span className="font-medium text-fg-subtle">
-                      {l.level} · ~{l.minutes} min
+                    <span className="tabular-nums text-[11px] text-fg-subtle">
+                      {l.level.toUpperCase()} · {l.minutes}MIN
                     </span>
                     <span className="inline-flex items-center gap-1 font-semibold text-fg transition group-hover:gap-2" style={{ color: hue }}>
                       Open <Icon name="arrow" className="size-3.5" />

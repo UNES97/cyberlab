@@ -36,7 +36,7 @@ export function QuizPanel({ questions, onFinish, best }: { questions: QuizQuesti
         <div className={cn("rounded-xl p-4 ring-1 ring-inset", correct === questions.length ? "bg-safe/[0.07] ring-safe/25" : "bg-tint/[0.03] ring-line-strong")}>
           <Eyebrow>Knowledge check complete</Eyebrow>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-mono text-3xl font-semibold text-fg">{correct}</span>
+            <span className="tabular-nums text-3xl font-semibold text-fg">{correct}</span>
             <span className="text-fg-muted">/ {questions.length} correct</span>
           </div>
           <p className="mt-1 text-xs text-fg-subtle">Best: {Math.max(best, correct)} / {questions.length}</p>
@@ -103,7 +103,7 @@ export function QuizPanel({ questions, onFinish, best }: { questions: QuizQuesti
                       : "bg-tint/[0.02] text-fg-muted ring-line hover:bg-tint/[0.04] hover:text-fg",
               )}
             >
-              <span className="mt-px font-mono text-[11px] text-fg-subtle">{String.fromCharCode(65 + k)}</span>
+              <span className="mt-px tabular-nums text-[11px] text-fg-subtle">{String.fromCharCode(65 + k)}</span>
               <span>{o}</span>
             </button>
           );

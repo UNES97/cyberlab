@@ -20,10 +20,10 @@ interface Item {
 const ITEMS: Item[] = [
   ...LIBRARY.map((l) => ({ id: "lab-" + l.id, group: "Labs", title: l.title, hint: `${l.level} · ${l.category}`, href: `/lab/${l.id}`, badge: l.code, color: labHue(l.id) })),
   ...CASES.map((c) => ({ id: "case-" + c.id, group: "Real attacks", title: c.title, hint: `${c.year} · ${c.org}`, href: `/cases/${c.id}`, badge: String(c.year).slice(2), color: labHue(c.scenarioId) })),
-  { id: "p-lib", group: "Pages", title: "Attack Library", hint: "All labs", href: "/library", badge: "◆", color: "#18181b" },
-  { id: "p-cases", group: "Pages", title: "Real Attacks", hint: "Incidents replayed in 3D", href: "/cases", badge: "◆", color: "#18181b" },
-  { id: "p-paths", group: "Pages", title: "Learning Paths", hint: "Suggested routes", href: "/paths", badge: "◆", color: "#18181b" },
-  { id: "p-docs", group: "Pages", title: "Documentation", hint: "How it works, glossary, FAQ", href: "/docs", badge: "◆", color: "#18181b" },
+  { id: "p-lib", group: "Pages", title: "Attack Library", hint: "All labs", href: "/library", badge: "◆", color: "#2b322f" },
+  { id: "p-cases", group: "Pages", title: "Real Attacks", hint: "Incidents replayed in 3D", href: "/cases", badge: "◆", color: "#2b322f" },
+  { id: "p-paths", group: "Pages", title: "Learning Paths", hint: "Suggested routes", href: "/paths", badge: "◆", color: "#2b322f" },
+  { id: "p-docs", group: "Pages", title: "Documentation", hint: "How it works, glossary, FAQ", href: "/docs", badge: "◆", color: "#2b322f" },
 ];
 
 export function useCommandPalette() {
@@ -76,7 +76,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-[90] flex items-start justify-center bg-[#18181b]/25 px-4 pt-[12vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} onMouseDown={onClose}>
+        <motion.div className="fixed inset-0 z-[90] flex items-start justify-center bg-black/60 px-4 pt-[12vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} onMouseDown={onClose}>
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -85,7 +85,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.2, 0.7, 0.2, 1] }}
-            className="w-full max-w-[560px] overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-float)] ring-1 ring-line"
+            className="w-full max-w-[560px] overflow-hidden rounded-2xl bg-ink-900 ring-1 ring-line"
             onMouseDown={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b border-line px-4">
@@ -104,7 +104,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                 aria-label="Search"
                 className="h-14 flex-1 bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-subtle"
               />
-              <kbd className="rounded-md px-1.5 py-0.5 font-mono text-[10px] text-fg-subtle ring-1 ring-inset ring-line-strong">ESC</kbd>
+              <kbd className="rounded-md px-1.5 py-0.5 tabular-nums text-[10px] text-fg-subtle ring-1 ring-inset ring-line-strong">ESC</kbd>
             </div>
             <ul ref={listRef} className="max-h-[min(420px,60vh)] overflow-y-auto p-2" role="listbox">
               {results.length === 0 && <li className="px-3 py-8 text-center text-sm text-fg-subtle">Nothing matches “{q}”.</li>}

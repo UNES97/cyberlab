@@ -66,7 +66,7 @@ export function ControlField({ def, value, onChange }: { def: ControlDef; value:
               </span>
               <span className="min-w-0">
                 <span className="block text-[13px] text-fg">{o.label}</span>
-                {o.description && <span className="block truncate font-mono text-[11px] text-fg-subtle">{o.description}</span>}
+                {o.description && <span className="block truncate text-[11px] text-fg-subtle">{o.description}</span>}
               </span>
             </button>
           );

@@ -58,7 +58,7 @@ export function DefendPanel({ mod, defense, setDefense, report, stale, onLaunch,
       <Button variant="primary" size="lg" className="w-full" onClick={onLaunch}>
         <Icon name="bolt" />
         {report ? "Relaunch attack suite" : "Launch attack suite"}
-        <span className="font-mono text-xs opacity-70">· {d.cases.length} runs</span>
+        <span className="text-xs tabular-nums opacity-70">· {d.cases.length} runs</span>
       </Button>
 
       <div ref={resultsRef} className="scroll-mt-4" />
@@ -76,7 +76,7 @@ export function DefendPanel({ mod, defense, setDefense, report, stale, onLaunch,
                 <div className={cn("text-[15px] font-semibold", report.passed ? "text-safe" : "text-threat")}>
                   {report.passed ? "Mission passed" : "Mission failed"}
                 </div>
-                <div className="font-mono text-sm text-fg">
+                <div className="text-sm tabular-nums text-fg">
                   {held}/{report.results.length} held
                 </div>
               </div>
@@ -155,7 +155,7 @@ function Row({ label, value, tone }: { label: string; value: string; tone?: "war
   return (
     <div className="flex items-baseline justify-between">
       <span className="text-fg-muted">{label}</span>
-      <span className={cn("font-mono", tone === "warn" ? "text-warn" : tone === "safe" ? "text-safe" : "text-fg")}>{value}</span>
+      <span className={cn("tabular-nums", tone === "warn" ? "text-warn" : tone === "safe" ? "text-safe" : "text-fg")}>{value}</span>
     </div>
   );
 }

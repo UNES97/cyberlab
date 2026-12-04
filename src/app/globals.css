@@ -1,41 +1,41 @@
 @import "tailwindcss";
 
 /*
- * CYBERLAB light theme (zinc neutrals, violet accent).
- * Token names are semantic: ink-* are surfaces (ink-950 = page), fg-* are text,
- * line-* are hairlines, tint is the overlay colour for hover/wash states.
+ * CYBERLAB — dark "command center" theme.
+ * Token names are semantic: ink-* are surfaces (ink-950 = page, ink-900 = panels),
+ * fg-* are text, line-* are hairlines, tint is the wash colour for hover states.
  */
 @theme {
-  --color-ink-950: #f5f4f8;
-  --color-ink-900: #ffffff;
-  --color-ink-850: #fafafa;
-  --color-ink-800: #efeef3;
-  --color-ink-700: #e7e7ea;
-  --color-ink-600: #ffffff;
-  --color-tint: #18181b;
-  --color-line: rgb(24 24 27 / 0.08);
-  --color-line-strong: rgb(24 24 27 / 0.14);
-  --color-fg: #18181b;
-  --color-fg-muted: #52525b;
-  --color-fg-subtle: #8b8b94;
-  --color-signal: #7c3aed;
-  --color-signal-soft: #ede9fe;
-  --color-sealed: #8b5cf6;
-  --color-threat: #e11d48;
-  --color-warn: #d97706;
-  --color-safe: #059669;
+  --color-ink-950: #08090a;
+  --color-ink-900: #0f1112;
+  --color-ink-850: #131617;
+  --color-ink-800: #181b1d;
+  --color-ink-700: #22272a;
+  --color-ink-600: #181b1d;
+  --color-tint: #ffffff;
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.13);
+  --color-fg: #e9eeea;
+  --color-fg-muted: #9aa4a0;
+  --color-fg-subtle: #69736f;
+  --color-signal: #c6f432;
+  --color-on-signal: #0b0d06;
+  --color-signal-soft: rgb(198 244 50 / 0.12);
+  --color-sealed: #a78bfa;
+  --color-threat: #ff4d6d;
+  --color-warn: #fbbf24;
+  --color-safe: #34d399;
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
-  --font-logo: var(--font-logo-face), var(--font-jakarta), ui-sans-serif, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(24 24 27 / 0.04), 0 4px 16px -4px rgb(24 24 27 / 0.08);
-  --shadow-float: 0 2px 6px rgb(24 24 27 / 0.06), 0 18px 40px -12px rgb(24 24 27 / 0.18);
+  --shadow-card: none;
+  --shadow-float: none;
 }
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
     background: var(--color-ink-950);
   }
   body {
@@ -46,10 +46,11 @@
   h1,
   h2,
   h3 {
-    letter-spacing: -0.022em;
+    letter-spacing: -0.025em;
   }
   ::selection {
-    background: rgb(124 58 237 / 0.18);
+    background: rgb(198 244 50 / 0.28);
+    color: #fff;
   }
   :focus-visible {
     outline: 2px solid var(--color-signal);
@@ -58,20 +59,27 @@
   }
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(24 24 27 / 0.18) transparent;
+    scrollbar-color: rgb(255 255 255 / 0.14) transparent;
   }
 }
 
 .cl-card {
-  background: #fff;
+  background: var(--color-ink-900);
   border: 1px solid var(--color-line);
 }
 
 /* Floating overlays on top of the 3D canvas */
 .cl-panel {
-  background: #fff;
-  border: 1px solid var(--color-line);
-  box-shadow: 0 1px 2px rgb(24 24 27 / 0.05);
+  background: rgb(15 17 18 / 0.92);
+  border: 1px solid var(--color-line-strong);
+}
+
+/* Small uppercase console label */
+.cl-eyebrow {
+  font: 600 11px/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-fg-subtle);
 }
 
 /* 3D overlay labels */
@@ -81,16 +89,15 @@
   gap: 6px;
   white-space: nowrap;
   padding: 4px 10px 4px 8px;
-  border-radius: 999px;
+  border-radius: 8px;
   font: 600 12px/1.2 var(--font-sans);
-  color: #18181b;
-  background: #fff;
-  border: 1px solid rgb(24 24 27 / 0.1);
+  color: #e9eeea;
+  background: rgb(15 17 18 / 0.88);
+  border: 1px solid rgb(255 255 255 / 0.12);
   user-select: none;
 }
 .cl-node-label.is-selected {
-  border-color: #7c3aed;
-  box-shadow: 0 0 0 2px rgb(124 58 237 / 0.18);
+  border-color: #c6f432;
 }
 .cl-node-label.is-dim {
   opacity: 0.5;
@@ -104,16 +111,16 @@
 .cl-node-note {
   margin-left: 2px;
   padding-left: 7px;
-  border-left: 1px solid rgb(24 24 27 / 0.12);
-  font: 500 11px/1 var(--font-mono);
-  color: #52525b;
+  border-left: 1px solid rgb(255 255 255 / 0.14);
+  font: 500 11px/1 var(--font-sans);
+  color: #9aa4a0;
 }
 .cl-zone-label {
   white-space: nowrap;
   font: 700 10px/1 var(--font-sans);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.75;
+  opacity: 0.9;
   user-select: none;
 }
 .cl-callout {
@@ -122,11 +129,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   padding: 6px 11px;
-  border-radius: 10px;
+  border-radius: 8px;
   font: 600 12px/1.3 var(--font-mono);
-  color: color-mix(in srgb, var(--c) 82%, #000);
-  background: color-mix(in srgb, var(--c) 9%, #fff);
-  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  color: color-mix(in srgb, var(--c) 55%, #fff);
+  background: color-mix(in srgb, var(--c) 16%, #0f1112);
+  border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
   animation: callout-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes callout-in {
@@ -142,7 +149,7 @@
   appearance: none;
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-signal) var(--pct), rgb(24 24 27 / 0.1) var(--pct));
+  background: linear-gradient(90deg, var(--color-signal) var(--pct), rgb(255 255 255 / 0.1) var(--pct));
   cursor: pointer;
 }
 .cl-range::-webkit-slider-thumb {
@@ -150,14 +157,14 @@
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: #fff;
+  background: #0f1112;
   border: 2px solid var(--color-signal);
 }
 .cl-range::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #fff;
+  background: #0f1112;
   border: 2px solid var(--color-signal);
 }
 
@@ -170,9 +177,10 @@
   }
 }
 
-/* Library cards: a hue-tinted ring + soft shadow on hover */
+/* Lab cards: the border takes the lab colour on hover — no shadows, no glow */
+.cl-lab-card {
+  transition: box-shadow 0.15s;
+}
 .cl-lab-card:hover {
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--hue) 45%, transparent),
-    0 12px 28px -14px color-mix(in srgb, var(--hue) 45%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue) 70%, transparent);
 }

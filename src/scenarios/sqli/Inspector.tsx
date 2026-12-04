@@ -182,7 +182,7 @@ export function SqliInspector({ run, stepIndex }: InspectorProps<SqliData>) {
 
       {stepIndex >= run.steps.length - 1 && (
         <Block title="What the browser shows">
-          <div className="rounded-lg bg-white shadow-sm p-3 ring-1 ring-inset ring-line">
+          <div className="rounded-lg bg-ink-900 p-3 ring-1 ring-inset ring-line">
             <div className="flex items-center gap-1.5 pb-2">
               <span className="size-2 rounded-full bg-tint/10" />
               <span className="size-2 rounded-full bg-tint/10" />

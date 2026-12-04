@@ -32,7 +32,7 @@ export function NodeInfo({ node, state, note, onClose, currentLab }: { node: Top
       <div className="mt-3 flex items-center gap-2 text-xs">
         <span className="size-2 rounded-full" style={{ background: STATE_COLOR[state] }} />
         <span className="text-fg">{STATE_LABEL[state]}</span>
-        {note && <span className="font-mono text-fg-muted">· {note}</span>}
+        {note && <span className="tabular-nums text-fg-muted">· {note}</span>}
       </div>
       <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">{info.role}</p>
       {node.props && (
@@ -40,7 +40,7 @@ export function NodeInfo({ node, state, note, onClose, currentLab }: { node: Top
           {Object.entries(node.props).map(([k, v]) => (
             <div key={k} className="contents">
               <dt className="text-fg-subtle">{k}</dt>
-              <dd className="font-mono text-fg-muted">{v}</dd>
+              <dd className="tabular-nums text-fg-muted">{v}</dd>
             </div>
           ))}
         </dl>

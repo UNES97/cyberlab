@@ -78,7 +78,7 @@ function useReducedMotion() {
   return useMemo(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
 }
 
-const ZONE_COLOR = { untrusted: "#e11d48", trusted: "#2563eb", neutral: "#64748b" } as const;
+const ZONE_COLOR = { untrusted: "#ff4d6d", trusted: "#c6f432", neutral: "#94a3b8" } as const;
 
 function ZonePlate({ zone }: { zone: Zone }) {
   const color = ZONE_COLOR[zone.tone];
@@ -104,9 +104,9 @@ function ZonePlate({ zone }: { zone: Zone }) {
     <group position={[zone.center[0], 0.005, zone.center[1]]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
         <shapeGeometry args={[shape]} />
-        <meshBasicMaterial color={color} transparent opacity={0.045} depthWrite={false} />
+        <meshBasicMaterial color={color} transparent opacity={0.035} depthWrite={false} />
       </mesh>
-      <Line points={[...outline, outline[0]]} color={color} transparent opacity={0.45} lineWidth={1.4} dashed dashSize={0.35} gapSize={0.25} />
+      <Line points={[...outline, outline[0]]} color={color} transparent opacity={0.6} lineWidth={1.4} dashed dashSize={0.35} gapSize={0.25} />
     </group>
   );
 }
@@ -262,7 +262,7 @@ function SceneContent(props: NetworkSceneProps & { reducedMotion: boolean; ancho
       <color attach="background" args={[SCENE_BG]} />
       <fog attach="fog" args={[SCENE_BG, 34, 80]} />
       <ambientLight intensity={0.9} />
-      <hemisphereLight args={["#ffffff", "#c9d4e4", 0.9]} />
+      <hemisphereLight args={["#ffffff", "#3a4246", 0.9]} />
       <directionalLight
         position={[9, 18, 12]}
         intensity={1.9}
@@ -282,10 +282,10 @@ function SceneContent(props: NetworkSceneProps & { reducedMotion: boolean; ancho
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
         <planeGeometry args={[220, 220]} />
-        <meshStandardMaterial color="#edf1f7" roughness={1} metalness={0} />
+        <meshStandardMaterial color="#121516" roughness={1} metalness={0} />
       </mesh>
-      <Grid args={[80, 80]} cellSize={1} cellThickness={0.6} cellColor="#d9e0eb" sectionSize={5} sectionThickness={1} sectionColor="#c5cfdd" fadeDistance={60} fadeStrength={1.6} infiniteGrid />
-      <ContactShadows position={[0, 0.002, 0]} scale={60} far={4} blur={2.4} opacity={0.35} resolution={1024} frames={1} color="#1e293b" />
+      <Grid args={[80, 80]} cellSize={1} cellThickness={0.6} cellColor="#1c2123" sectionSize={5} sectionThickness={1} sectionColor="#2a3134" fadeDistance={60} fadeStrength={1.6} infiniteGrid />
+      <ContactShadows position={[0, 0.002, 0]} scale={60} far={4} blur={2.4} opacity={0.7} resolution={1024} frames={1} color="#000000" />
 
       {topology.zones?.map((z) => <ZonePlate key={z.id} zone={z} />)}
 
@@ -297,7 +297,7 @@ function SceneContent(props: NetworkSceneProps & { reducedMotion: boolean; ancho
           <Line
             key={`${l.a}-${l.b}`}
             points={c.getPoints(28)}
-            color={kind ? PACKET_COLOR[kind] : "#b3c0d3"}
+            color={kind ? PACKET_COLOR[kind] : "#4a5357"}
             transparent
             opacity={kind ? (l.implicit ? 0.4 : 0.75) : l.dashed ? 0.35 : 0.55}
             lineWidth={kind ? 2.2 : 1.3}

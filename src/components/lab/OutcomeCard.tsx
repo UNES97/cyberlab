@@ -20,7 +20,7 @@ export const statusLabel: Record<OutcomeStatus, string> = {
 };
 
 const ring: Record<Tone, string> = {
-  info: "ring-line bg-white",
+  info: "ring-line bg-ink-900",
   warn: "ring-warn/25 bg-warn/[0.04]",
   danger: "ring-threat/25 bg-threat/[0.04]",
   safe: "ring-safe/25 bg-safe/[0.04]",

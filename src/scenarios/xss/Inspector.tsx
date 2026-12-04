@@ -209,7 +209,7 @@ export function XssInspector({ run, stepIndex }: InspectorProps<XssData>) {
             <dd className={d.httpOnly ? "text-safe" : "text-threat"}>{d.httpOnly ? '""' : `"${SID}"`}</dd>
           </dl>
           {d.cookie !== "not-targeted" && (
-            <div className="mt-2.5 rounded-lg bg-white p-2.5 font-mono text-[11.5px] leading-5 shadow-sm ring-1 ring-inset ring-line">
+            <div className="mt-2.5 rounded-lg bg-ink-900 p-2.5 font-mono text-[11.5px] leading-5 ring-1 ring-inset ring-line">
               <div className="text-fg-subtle">{COLLECT} access log</div>
               <div className={d.cookie === "stolen" ? "text-threat" : "text-fg-muted"}>GET /c?{d.cookie === "stolen" ? SID : ""} <span className="text-fg-subtle">Referer: {HOST}</span></div>
             </div>
@@ -224,7 +224,7 @@ export function XssInspector({ run, stepIndex }: InspectorProps<XssData>) {
 
       {final && (
         <Block title="What Dana sees">
-          <div className="rounded-lg bg-white p-3 shadow-sm ring-1 ring-inset ring-line">
+          <div className="rounded-lg bg-ink-900 p-3 ring-1 ring-inset ring-line">
             <div className="flex items-center gap-1.5 pb-2">
               <span className="size-2 rounded-full bg-tint/10" />
               <span className="size-2 rounded-full bg-tint/10" />
@@ -237,7 +237,7 @@ export function XssInspector({ run, stepIndex }: InspectorProps<XssData>) {
               <div className="space-y-1.5">
                 <div className="text-[13px] font-semibold text-fg">Session expired</div>
                 <div className="h-7 rounded-md bg-ink-950/60 px-2 text-[12px] leading-7 text-fg-subtle ring-1 ring-inset ring-line">Password</div>
-                <div className="inline-block rounded-md bg-signal px-2.5 py-1 text-[12px] text-white">Sign in</div>
+                <div className="inline-block rounded-md bg-signal px-2.5 py-1 text-[12px] text-on-signal">Sign in</div>
                 <p className="text-[11px] text-threat">Injected markup on the real {HOST} — submits to {COLLECT}.</p>
               </div>
             ) : d.analysis.injectedMarkup && !d.executed.length ? (

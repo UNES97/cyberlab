@@ -126,7 +126,7 @@ export function CredentialsInspector({ run, stepIndex }: InspectorProps<CredData
   return (
     <div className="space-y-3">
       <Block title="Attack campaign" right={<Pill tone={e.takeover ? "danger" : stepIndex >= 2 && !e.pwKnown ? "safe" : "warn"}>{techName[p.technique]}</Pill>}>
-        <div className="mb-2.5 rounded-lg bg-white px-2.5 py-2 font-mono text-[12px] shadow-sm ring-1 ring-inset ring-line">
+        <div className="mb-2.5 rounded-lg bg-ink-900 px-2.5 py-2 font-mono text-[12px] ring-1 ring-inset ring-line">
           <span className="text-fg-subtle">target </span>
           <span className="text-fg">{VICTIM}</span>
           <div className="mt-0.5 text-fg-muted">

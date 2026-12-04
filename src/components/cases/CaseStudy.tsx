@@ -43,13 +43,13 @@ export function CaseStudy({ id }: { id: string }) {
         <aside className="cl-card w-full shrink-0 overflow-y-auto rounded-2xl lg:w-[440px]">
           <div className="space-y-6 p-5">
             <div>
-              <Link href="/cases" className="inline-flex items-center gap-1 text-xs font-semibold text-fg-subtle hover:text-fg">
+              <Link href="/cases" className="hidden items-center gap-1 text-xs font-semibold text-fg-subtle hover:text-fg lg:inline-flex">
                 <Icon name="back" className="size-3.5" /> Real attacks
               </Link>
-              <div className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-fg-subtle">
+              <div className="mt-3 hidden lg:block tabular-nums text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-subtle">
                 {c.year} · {c.org}
               </div>
-              <h1 className="mt-1 text-xl font-bold leading-snug text-fg">{c.title}</h1>
+              <h1 className="mt-1 hidden text-xl font-bold leading-snug text-fg lg:block">{c.title}</h1>
               <p className="mt-2 text-[14px] leading-relaxed text-fg-muted">{c.summary}</p>
             </div>
 
@@ -68,8 +68,8 @@ export function CaseStudy({ id }: { id: string }) {
               <ol className="mt-3 space-y-3 border-l border-line pl-4">
                 {c.timeline.map((e) => (
                   <li key={e.date + e.text} className="relative">
-                    <span className="absolute -left-[21px] top-1.5 size-2 rounded-full bg-threat ring-2 ring-white" />
-                    <div className="font-mono text-[11px] font-semibold text-fg-subtle">{e.date}</div>
+                    <span className="absolute -left-[21px] top-1.5 size-2 rounded-full bg-threat ring-4 ring-ink-900" />
+                    <div className="tabular-nums text-[11px] font-semibold text-fg-subtle">{e.date}</div>
                     <p className="text-[13px] leading-snug text-fg">{e.text}</p>
                   </li>
                 ))}
@@ -120,8 +120,17 @@ export function CaseStudy({ id }: { id: string }) {
         </aside>
 
         {/* 3D replay */}
-        <section className="cl-card flex min-h-[460px] min-w-0 flex-1 flex-col overflow-hidden rounded-2xl" aria-label="Attack replay">
-          <div className="flex flex-wrap items-center gap-3 border-b border-line bg-white px-4 py-3">
+        <section className="cl-card order-first flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl lg:order-none lg:min-h-[460px]" aria-label="Attack replay">
+          <div className="border-b border-line px-4 pb-3 pt-4 lg:hidden">
+            <Link href="/cases" className="inline-flex items-center gap-1 text-xs font-semibold text-fg-subtle">
+              <Icon name="back" className="size-3.5" /> Real attacks
+            </Link>
+            <div className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-subtle">
+              {c.year} · {c.org}
+            </div>
+            <h1 className="mt-0.5 text-lg font-bold leading-snug text-fg">{c.title}</h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 border-b border-line bg-ink-900 px-4 py-3">
             <Segmented
               label="Replay version"
               size="sm"
@@ -136,7 +145,7 @@ export function CaseStudy({ id }: { id: string }) {
               {version === "happened" ? "The defenses as they were." : <>Added: <span className="font-semibold text-fg">{c.fixLabel}</span></>}
             </span>
           </div>
-          <div className="relative min-h-[320px] flex-1">
+          <div className="relative h-[52vh] min-h-[340px] lg:h-auto lg:min-h-[320px] lg:flex-1">
             <Scene topology={mod.topology} state={step} ariaLabel={`3D replay: ${c.title}`} />
             {isLast && (
               <div className="pointer-events-none absolute inset-x-0 top-4 flex justify-center px-4">
@@ -147,7 +156,7 @@ export function CaseStudy({ id }: { id: string }) {
               </div>
             )}
           </div>
-          <div className="border-t border-line bg-white px-5 py-3.5">
+          <div className="border-t border-line bg-ink-900 px-5 py-3.5">
             <div className="text-xs font-semibold text-fg-subtle">
               Step {pb.index + 1} of {run.steps.length}
             </div>

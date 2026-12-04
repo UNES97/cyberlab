@@ -79,7 +79,7 @@ export function RansomwareInspector({ run, stepIndex, compact }: InspectorProps<
             const locked = impactDone ? res.locked : 0;
             const leaked = exfilDone && res.exfiltrated;
             return (
-              <div key={ds.id} className="rounded-lg bg-white/70 px-2.5 py-2 ring-1 ring-inset ring-line">
+              <div key={ds.id} className="rounded-lg bg-ink-900/70 px-2.5 py-2 ring-1 ring-inset ring-line">
                 <div className="flex items-center justify-between gap-2">
                   <span className="truncate font-mono text-[12px] text-fg">{ds.path}</span>
                   <span className={cn("shrink-0 font-mono text-[11px] tabular-nums", locked > 0 ? (recoveryDone && res.restored ? "text-safe" : "text-threat") : "text-fg-subtle")}>

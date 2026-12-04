@@ -164,7 +164,7 @@ export function CsrfInspector({ run, stepIndex }: InspectorProps<CsrfData>) {
 
       {final && (
         <Block title="Sam's account" right={<Pill tone={run.outcome.attackSucceeded ? "danger" : run.outcome.legitimateOk ? "safe" : "warn"}>{run.outcome.attackSucceeded ? "money stolen" : d.attack ? "untouched" : run.outcome.legitimateOk ? "as intended" : "customer blocked"}</Pill>}>
-          <div className="rounded-lg bg-white p-3 shadow-sm ring-1 ring-inset ring-line">
+          <div className="rounded-lg bg-ink-900 p-3 ring-1 ring-inset ring-line">
             <div className="flex items-baseline justify-between">
               <span className="text-[12px] text-fg-muted">Balance</span>
               <span className={cn("font-mono text-[15px] font-semibold", d.balanceAfter < BALANCE && d.attack ? "text-threat" : "text-fg")}>{eur(d.balanceAfter)}</span>

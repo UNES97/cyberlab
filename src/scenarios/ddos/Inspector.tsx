@@ -30,12 +30,12 @@ function Chart({ series, t, attackLabel }: { series: Snapshot[]; t: number; atta
       ))}
       <path d={attack} fill="rgba(225,29,72,0.10)" stroke="rgba(225,29,72,0.55)" strokeWidth="1" />
       <line x1={x(SCALE_AT)} x2={x(SCALE_AT)} y1={pad.t} y2={H - pad.b} stroke="rgba(37,99,235,0.45)" strokeDasharray="3 3" />
-      <text x={x(SCALE_AT) + 3} y={pad.t + 8} fontSize="8.5" fill="#7c3aed" className="font-mono">
+      <text x={x(SCALE_AT) + 3} y={pad.t + 8} fontSize="8.5" fill="#c6f432" className="font-mono">
         autoscaler
       </text>
       <path d={success} fill="none" stroke="#059669" strokeWidth="2" strokeLinejoin="round" />
-      <line x1={x(t)} x2={x(t)} y1={pad.t} y2={H - pad.b} stroke="#18181b" strokeWidth="1" />
-      <circle cx={x(t)} cy={y(series.reduce((a, s) => (Math.abs(s.t - t) < Math.abs(a.t - t) ? s : a)).legitSuccess)} r="3.5" fill="#18181b" />
+      <line x1={x(t)} x2={x(t)} y1={pad.t} y2={H - pad.b} stroke="#e8ece9" strokeWidth="1" />
+      <circle cx={x(t)} cy={y(series.reduce((a, s) => (Math.abs(s.t - t) < Math.abs(a.t - t) ? s : a)).legitSuccess)} r="3.5" fill="#e8ece9" />
     </svg>
   );
 }

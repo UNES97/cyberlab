@@ -58,10 +58,10 @@ export function GlossarySearch() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={`Search ${GLOSSARY.length} terms…`}
-          className="h-10 w-full rounded-lg border border-line-strong bg-white px-3.5 text-sm text-fg placeholder:text-fg-subtle focus:border-signal focus:outline-none sm:w-80"
+          className="h-10 w-full rounded-lg border border-line-strong bg-ink-900 px-3.5 text-sm text-fg placeholder:text-fg-subtle focus:border-signal focus:outline-none sm:w-80"
         />
       </label>
-      <dl className="mt-5 divide-y divide-line rounded-xl border border-line bg-white">
+      <dl className="mt-5 divide-y divide-line rounded-xl border border-line bg-ink-900">
         {terms.map((g) => {
           const lab = g.lab ? LIBRARY.find((l) => l.id === g.lab) : undefined;
           return (

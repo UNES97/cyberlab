@@ -71,7 +71,7 @@ function EmailCard({ d, showGateway, final }: { d: PhishData; showGateway: boole
       <p className="mb-2.5 text-[11px] leading-relaxed text-fg-subtle">
         A fictional message for practice. Click anything suspicious; hover or focus the button to see where it really goes.
       </p>
-      <div className="overflow-hidden rounded-lg bg-white text-[12.5px] shadow-sm ring-1 ring-inset ring-line">
+      <div className="overflow-hidden rounded-lg bg-ink-900 text-[12.5px] ring-1 ring-inset ring-line">
         {showGateway && !d.delivered && (
           <div className="border-b border-line bg-safe/10 px-3 py-1.5 text-[11px] text-safe">Rejected at the gateway — shown here for inspection only.</div>
         )}
@@ -139,7 +139,7 @@ function EmailCard({ d, showGateway, final }: { d: PhishData; showGateway: boole
                 onFocus={() => setRevealed(true)}
                 onClick={() => setRevealed(true)}
                 aria-describedby="phish-link-target"
-                className="inline-block cursor-default rounded-md bg-signal px-3 py-1.5 text-[12.5px] font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/50"
+                className="inline-block cursor-default rounded-md bg-signal px-3 py-1.5 text-[12.5px] font-medium text-on-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/50"
               >
                 {e.linkText}
               </button>
@@ -234,7 +234,7 @@ export function PhishingInspector({ run, stepIndex }: InspectorProps<PhishData>)
             <p className="text-[13px] text-fg-muted">Sam never visited the page.</p>
           ) : (
             <>
-              <div className="mb-2.5 flex items-center gap-2 rounded-lg bg-white px-2.5 py-1.5 font-mono text-[11.5px] shadow-sm ring-1 ring-inset ring-line">
+              <div className="mb-2.5 flex items-center gap-2 rounded-lg bg-ink-900 px-2.5 py-1.5 font-mono text-[11.5px] ring-1 ring-inset ring-line">
                 <span className="text-fg-subtle">https://</span>
                 <span className="truncate text-threat">{host}</span>
                 <span className="text-fg-subtle">/login</span>

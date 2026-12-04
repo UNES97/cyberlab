@@ -21,14 +21,14 @@ export default function CasesPage() {
           {sorted.map((c) => {
             const lab = LIBRARY.find((l) => l.id === c.scenarioId);
             return (
-              <li key={c.id}>
-                <Link href={`/cases/${c.id}`} style={{ "--hue": labHue(c.scenarioId) } as React.CSSProperties} className="cl-lab-card group flex h-full flex-col rounded-2xl bg-white p-5 ring-1 ring-inset ring-line transition duration-200 hover:-translate-y-0.5">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-semibold text-fg-subtle">{c.year}</span>
+              <li key={c.id} className="min-w-0">
+                <Link href={`/cases/${c.id}`} style={{ "--hue": labHue(c.scenarioId) } as React.CSSProperties} className="cl-lab-card group flex h-full flex-col rounded-2xl bg-ink-900 p-5 ring-1 ring-inset ring-line transition duration-200">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+                    <span className="tabular-nums text-xs font-semibold text-fg-subtle">{c.year}</span>
                     <span className="text-xs text-fg-subtle">·</span>
-                    <span className="truncate text-xs font-medium text-fg-muted">{c.org}</span>
+                    <span className="min-w-0 truncate text-xs font-medium text-fg-muted">{c.org}</span>
                     {lab && (
-                      <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold" style={{ color: `color-mix(in srgb, ${labHue(c.scenarioId)} 80%, #000)`, background: `color-mix(in srgb, ${labHue(c.scenarioId)} 12%, #fff)` }}>
+                      <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold" style={{ color: `color-mix(in srgb, ${labHue(c.scenarioId)} 70%, #fff)`, background: `color-mix(in srgb, ${labHue(c.scenarioId)} 16%, #0f1112)` }}>
                         <span className="size-1.5 rounded-full" style={{ background: labHue(c.scenarioId) }} />
                         {lab.title}
                       </span>
